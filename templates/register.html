@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Register — SkillSwap Access{% endblock %}
+{% block content %}
+<h2>📝 Create Account</h2>
+<form method="POST" action="{{ url_for('register') }}">
+    <label>Username</label>
+    <input type="text" name="username" required>
+    <label>Password</label>
+    <input type="password" name="password" required>
+    <label>Bio (optional)</label>
+    <textarea name="bio" rows="2" placeholder="Tell us about yourself..."></textarea>
+    <label>
+        <input type="checkbox" name="is_tutor" value="1"> I want to offer tutoring / skills
+    </label>
+    <label>Accessibility Credentials (if tutor)</label>
+    <input type="text" name="accessibility_credentials" placeholder="e.g., ASL certified, neurodivergent-friendly">
+    <button type="submit" class="btn">Create Account</button>
+</form>
+<p class="mt-1">Already have an account? <a href="{{ url_for('login') }}">Login</a>.</p>
+{% endblock %}

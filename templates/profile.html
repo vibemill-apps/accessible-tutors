@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}My Profile — SkillSwap Access{% endblock %}
+{% block content %}
+<h2>👤 {{ user['username'] }}</h2>
+<p><strong>Bio:</strong> {{ user['bio'] or 'No bio yet.' }}</p>
+<p><strong>Tutor:</strong> {{ 'Yes' if user['is_tutor'] else 'No' }}</p>
+<p><strong>Accessibility Credentials:</strong> {{ user['accessibility_credentials'] or 'None' }}</p>
+
+<h3 class="mt-1">My Listings</h3>
+{% if my_listings %}
+<div class="grid">
+    {% for item in my_listings %}
+    <div class="card">
+        <h4><a href="{{ url_for('detail', item_id=item['id']) }}">{{ item['title'] }}</a></h4>
+        <span class="chip">{{ item['category'] }}</span>
+        <span class="chip">💰 {{ item['price_tokens'] }} Tokens</span>
+        {% if not item['is_available'] %}<span class="badge badge-warning">Completed</span>{% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="meta">You haven't posted any listings yet.</p>
+{% endif %}
+
+<h3 class="mt-1">My Interests</h3>
+{% if my_interests %}
+<ul>
+    {% for interest in my_interests %}
+    <li><a href="{{ url_for('detail', item_id=interest['listing_id']) }}">{{ interest['listing_title'] }}</a> — <span class="meta">{{ interest['created_at'] }}</span></li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="meta">You haven't expressed interest in any listings yet.</p>
+{% endif %}
+{% endblock %}
