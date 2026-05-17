@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Browse Listings — SkillSwap Access{% endblock %}
+{% block content %}
+<h1>📚 Peer Skill-Swap Marketplace</h1>
+<p class="meta mb-1">Connecting disabled students with accessible tutors — swap skills using Tokens.</p>
+
+<form method="GET" action="{{ url_for('index') }}" class="flex mb-1">
+    <input type="text" name="q" placeholder="Search listings..." value="{{ search_query }}" style="flex:1;">
+    <select name="category" style="width:auto;">
+        <option value="">All Categories</option>
+        {% for cat in categories %}
+            <option value="{{ cat['category'] }}" {% if cat['category'] == selected_category %}selected{% endif %}>{{ cat['category'] }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit" class="btn">Filter</button>
+</form>
+
+{% if listings %}
+<div class="grid">
+    {% for item in listings %}
+    <div class="card">
+        <h3><a href="{{ url_for('detail', item_id=item['id']) }}">{{ item['title'] }}</a></h3>
+        <div class="meta">
+            <span class="chip">{{ item['category'] }}</span>
+            <span class="chip">📍 {{ item['location'] }}</span>
+            <span class="chip">💰 {{ item['price_tokens'] }} Tokens</span>
+        </div>
+        <p>{{ item['description'][:120] }}{% if item['description']|length > 120 %}…{% endif %}</p>
+        <div class="flex mt-1">
+            <span class="badge badge-success">{{ item['username'] }}</span>
+            {% if not item['is_available'] %}
+                <span class="badge badge-warning">Completed</span>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-center mt-1">No listings found. <a href="{{ url_for('post') }}">Post one!</a></p>
+{% endif %}
+{% endblock %}
